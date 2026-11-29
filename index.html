@@ -105,7 +105,7 @@ tr.q{background:oklch(0.55 0.22 27 / .08)}
 .panel.top{transform:none}.hwrap{padding:12px 20px 16px}main{padding:32px 20px}}
 @media(prefers-reduced-motion:reduce){.lights{animation:none}}
 </style></head><body><canvas id="snow" aria-hidden="true"></canvas>
-<header><div class="lights"></div><div class="hwrap"><a class="brand" href="#beranda"><span class="logo hex">SL</span><span class="bname2">TURNAMEN MOBILE LEGEND SL S3<small>🎄 EDISI NATAL · SEASON 3</small></span></a><nav><a href="#beranda">Beranda</a><a href="#jadwal">Jadwal</a><a href="#klasemen">Klasemen</a><a href="#playoff">Playoff</a><a href="#peraturan">Peraturan</a><a href="#prizepool">Prize Pool</a></nav></div></header>
+<header><div class="lights"></div><div class="hwrap"><a class="brand" href="#beranda"><span class="logo hex">SL</span><span class="bname2">TURNAMEN MOBILE LEGEND SL S3<small>🎄 EDISI NATAL · SEASON 3</small></span></a><nav><a href="#beranda">Beranda</a><a href="#jadwal">Jadwal</a><a href="#klasemen">Klasemen</a><a href="#playoff">Playoff</a><a href="#peraturan">Peraturan</a><a href="#prizepool">Prize Pool</a><a href="#admin" style="white-space:nowrap;padding:8px 12px;font:700 12px Oxanium,sans-serif;background:#c9362d;color:#fff">ADMIN</a></nav></div></header>
 <main>
 <div class="page" data-page="beranda"><section class="hero clip-cut"><div class="blob"></div><div class="tree" aria-hidden="true">🎄</div><div class="heroin"><div class="row"><span class="tag gold">🎅 EDISI NATAL</span><span class="tag">SEASON 3</span><span class="tag">PENDAFTARAN DIBUKA</span></div><h2 class="glow">Mobile Legend<br><span class="gold">SL S3</span></h2><p class="lead">14 tim, 2 grup, satu juara. Fase grup BO3 lalu playoff double elimination hingga Grand Final BO7. Rayakan Natal di Land of Dawn! ❄️</p><div class="row mt8"><a class="btn primary" href="#jadwal">Lihat Jadwal</a><a class="btn ghost" href="#peraturan">Peraturan</a></div></div></section>
 <section class="stats"><div class="stat"><div class="statnum">14</div><div class="lbl">Tim</div></div><div class="stat"><div class="statnum">2</div><div class="lbl">Grup</div></div><div class="stat"><div class="statnum">42</div><div class="lbl">Match Grup</div></div><div class="stat"><div class="statnum">14</div><div class="lbl">Match Playoff</div></div></section>
@@ -130,4 +130,131 @@ for(let i=0;i<n;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random(
 let t=0;(function loop(){t+=.01;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';
 for(const p of f){p.y+=p.s;p.x+=Math.sin(t+p.d)*.5;if(p.y>H+5){p.y=-5;p.x=Math.random()*W;}
 x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill();}requestAnimationFrame(loop);})();})();
-</script></body></html>
+</script>
+<style id="sl-admin-css">
+#sl-admin-root{display:none;min-height:80vh;background:#101c18;color:#f7f7ef;padding:28px 18px 60px}
+#sl-admin-root *{box-sizing:border-box}
+.sl-admin-wrap{max-width:1180px;margin:auto}
+.sl-admin-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sl-admin-top h1{font:800 clamp(25px,4vw,38px) "Oxanium",sans-serif;text-transform:uppercase}
+.sl-admin-top p{color:#b5c7b7;font-size:13px;margin-top:5px}
+.sl-admin-actions,.sl-admin-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.sl-admin-btn{border:1px solid #476052;background:#1c3027;color:#f7f7ef;padding:10px 14px;font:700 12px "Oxanium",sans-serif;letter-spacing:.06em;cursor:pointer}
+.sl-admin-btn.primary{background:#c9362d;border-color:#c9362d}
+.sl-admin-btn:hover{filter:brightness(1.15)}
+.sl-admin-note{border:1px solid #826b36;background:#302b1c;color:#f4d98a;padding:12px 14px;margin:14px 0 20px;font-size:13px;line-height:1.6}
+.sl-admin-tabs{border-bottom:1px solid #405648;margin-bottom:18px}
+.sl-admin-tabs button{background:transparent;border:0;color:#b5c7b7;padding:12px 14px;cursor:pointer;font:700 12px "Oxanium",sans-serif}
+.sl-admin-tabs button.active{color:#f5d67d;border-bottom:2px solid #c9362d}
+.sl-admin-card{background:#192820;border:1px solid #405648;padding:18px;margin-bottom:16px}
+.sl-admin-card h2{font:700 17px "Oxanium",sans-serif;margin-bottom:14px;color:#f5d67d}
+.sl-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sl-admin-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.sl-admin-field label{font-size:12px;color:#b5c7b7}
+.sl-admin-field input,.sl-admin-field textarea,.sl-admin-field select{width:100%;background:#101c18;border:1px solid #476052;color:#fff;padding:10px 11px;font:14px Inter,sans-serif;border-radius:2px}
+.sl-admin-field textarea{min-height:88px;resize:vertical}
+.sl-admin-table{width:100%;border-collapse:collapse}
+.sl-admin-table th,.sl-admin-table td{border-bottom:1px solid #405648;padding:9px 8px;text-align:left;font-size:13px}
+.sl-admin-table input{width:100%;min-width:80px;background:#101c18;color:white;border:1px solid #476052;padding:8px}
+.sl-admin-pane{display:none}.sl-admin-pane.active{display:block}
+.sl-admin-status{font-size:12px;color:#b5c7b7;margin-left:8px}
+.sl-admin-hidden{display:none!important}
+@media(max-width:680px){.sl-admin-grid{grid-template-columns:1fr}.sl-admin-card{padding:13px}.sl-admin-table{min-width:580px}.sl-admin-scroll{overflow-x:auto}}
+</style>
+
+<div id="sl-admin-root">
+ <div class="sl-admin-wrap">
+  <div class="sl-admin-top">
+   <div><div class="kicker">SL S3 · CONTROL CENTER</div><h1>Admin Panel</h1><p>Kelola informasi turnamen dari satu tempat.</p></div>
+   <div class="sl-admin-actions"><button class="sl-admin-btn" id="sl-back-public">← LIHAT WEBSITE</button><button class="sl-admin-btn primary" id="sl-save-all">SIMPAN PERUBAHAN</button></div>
+  </div>
+  <div class="sl-admin-note"><b>Mode penyimpanan demo:</b> perubahan disimpan di browser ini (localStorage), bukan database Cloudflare. Panel ini belum memiliki login atau perlindungan server. Jangan gunakan sebagai admin publik sebelum backend dan autentikasi dipasang.</div>
+  <div class="sl-admin-tabs">
+   <button class="active" data-tab="teams">TIM</button><button data-tab="matches">JADWAL</button><button data-tab="rules">PERATURAN</button><button data-tab="prizes">HADIAH</button><button data-tab="site">WEBSITE</button>
+  </div>
+  <section class="sl-admin-pane active" id="sl-pane-teams">
+   <div class="sl-admin-card"><h2>Daftar peserta</h2><p class="muted" style="font-size:13px;margin-bottom:14px">Isi nama tim. Slot kosong akan tetap ditampilkan sebagai slot.</p>
+    <div class="sl-admin-grid"><div><h3 class="gold" style="font:700 14px Oxanium;margin-bottom:10px">GRUP A</h3><div id="sl-team-a"></div></div><div><h3 class="gold" style="font:700 14px Oxanium;margin-bottom:10px">GRUP B</h3><div id="sl-team-b"></div></div></div>
+   </div>
+  </section>
+  <section class="sl-admin-pane" id="sl-pane-matches">
+   <div class="sl-admin-card"><h2>Pengaturan jadwal</h2><p class="muted" style="font-size:13px;margin-bottom:14px">Edit jam dan tanggal umum. Jadwal pertandingan rinci pada website tetap mengikuti susunan HTML asal.</p>
+    <div class="sl-admin-grid"><div class="sl-admin-field"><label>Waktu pertandingan</label><input id="sl-match-time" placeholder="21:15–22:30"></div><div class="sl-admin-field"><label>Zona waktu / keterangan</label><input id="sl-match-zone" placeholder="Waktu Sri Lanka (UTC+5:30)"></div><div class="sl-admin-field"><label>Pengumuman jadwal</label><input id="sl-match-announcement" placeholder="Tanggal pasti diumumkan saat technical meeting."></div></div>
+    <div class="sl-admin-note">Catatan: pengeditan pasangan tim per match, skor, dan perhitungan klasemen otomatis memerlukan modul data pertandingan tersendiri. Fitur tersebut belum diaktifkan pada versi awal ini.</div>
+   </div>
+  </section>
+  <section class="sl-admin-pane" id="sl-pane-rules">
+   <div class="sl-admin-card"><h2>Peraturan turnamen</h2><p class="muted" style="font-size:13px;margin-bottom:12px">Satu peraturan per baris. Urutan baris menjadi nomor peraturan.</p><div class="sl-admin-field"><label>Daftar peraturan</label><textarea id="sl-rules" style="min-height:430px"></textarea></div></div>
+  </section>
+  <section class="sl-admin-pane" id="sl-pane-prizes">
+   <div class="sl-admin-card"><h2>Prize pool & penghargaan</h2><div class="sl-admin-grid">
+    <div class="sl-admin-field"><label>Juara 1</label><input id="sl-prize-1"></div><div class="sl-admin-field"><label>Juara 2</label><input id="sl-prize-2"></div><div class="sl-admin-field"><label>Juara 3</label><input id="sl-prize-3"></div><div class="sl-admin-field"><label>MVP Turnamen</label><input id="sl-prize-mvp"></div><div class="sl-admin-field"><label>Savage Terbanyak</label><input id="sl-prize-savage"></div></div></div>
+  </section>
+  <section class="sl-admin-pane" id="sl-pane-site">
+   <div class="sl-admin-card"><h2>Informasi website</h2><div class="sl-admin-grid">
+    <div class="sl-admin-field"><label>Judul turnamen</label><input id="sl-site-title"></div><div class="sl-admin-field"><label>Label edisi</label><input id="sl-site-edition"></div><div class="sl-admin-field"><label>Status pendaftaran</label><select id="sl-site-registration"><option>PENDAFTARAN DIBUKA</option><option>PENDAFTARAN DITUTUP</option><option>SEGERA DIBUKA</option></select></div><div class="sl-admin-field"><label>Deskripsi utama</label><textarea id="sl-site-description"></textarea></div></div></div>
+   <div class="sl-admin-card"><h2>Data lokal</h2><p class="muted" style="font-size:13px;line-height:1.7;margin-bottom:12px">Ekspor untuk backup atau impor file JSON dari backup sebelumnya. Data tersimpan pada browser yang digunakan untuk mengedit.</p><div class="sl-admin-actions"><button class="sl-admin-btn" id="sl-export">EKSPOR JSON</button><label class="sl-admin-btn" style="display:inline-flex;align-items:center">IMPOR JSON<input id="sl-import" type="file" accept="application/json" style="display:none"></label><button class="sl-admin-btn" id="sl-reset">RESET DATA</button></div></div>
+  </section>
+  <p id="sl-admin-status" class="sl-admin-status" aria-live="polite"></p>
+ </div>
+</div>
+
+<script id="sl-admin-script">
+(()=>{
+const KEY='sl_s3_admin_v1';
+const defaults={
+ teams:{A:['Slot A1','Slot A2','Slot A3','Slot A4','Slot A5','Slot A6','Slot A7'],B:['Slot B1','Slot B2','Slot B3','Slot B4','Slot B5','Slot B6','Slot B7']},
+ time:'21:15–22:30',zone:'Waktu Sri Lanka (UTC+5:30)',announcement:'Tanggal pasti diumumkan saat technical meeting.',
+ rules:[...document.querySelectorAll('.rules li')].map(x=>x.innerText.replace(/^\d+\s*/,'')),
+ prizes:{one:'TBA',two:'TBA',three:'TBA',mvp:'TBA',savage:'TBA'},
+ title:'TURNAMEN MOBILE LEGEND SL S3',edition:'🎄 EDISI NATAL · SEASON 3',registration:'PENDAFTARAN DIBUKA',
+ description:'14 tim, 2 grup, satu juara. Fase grup BO3 lalu playoff double elimination hingga Grand Final BO7. Rayakan Natal di Land of Dawn! ❄️'
+};
+let data;
+try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};data.teams={A:[...defaults.teams.A,...((JSON.parse(localStorage.getItem(KEY)||'{}').teams||{}).A||[])].slice(0,7),B:[...defaults.teams.B,...((JSON.parse(localStorage.getItem(KEY)||'{}').teams||{}).B||[])].slice(0,7)};const saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved.teams){data.teams.A=saved.teams.A||defaults.teams.A;data.teams.B=saved.teams.B||defaults.teams.B;}}catch(e){data=JSON.parse(JSON.stringify(defaults))}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fields(){
+ for(const g of ['A','B'])$('sl-team-'+g.toLowerCase()).innerHTML=data.teams[g].map((v,i)=>`<div class="sl-admin-field"><label>Slot ${g}${i+1}</label><input data-team="${g}" data-index="${i}" value="${esc(v)}"></div>`).join('');
+ $('sl-match-time').value=data.time;$('sl-match-zone').value=data.zone;$('sl-match-announcement').value=data.announcement;
+ $('sl-rules').value=data.rules.join('\n');
+ $('sl-prize-1').value=data.prizes.one;$('sl-prize-2').value=data.prizes.two;$('sl-prize-3').value=data.prizes.three;$('sl-prize-mvp').value=data.prizes.mvp;$('sl-prize-savage').value=data.prizes.savage;
+ $('sl-site-title').value=data.title;$('sl-site-edition').value=data.edition;$('sl-site-registration').value=data.registration;$('sl-site-description').value=data.description;
+}
+function read(){
+ document.querySelectorAll('[data-team]').forEach(i=>data.teams[i.dataset.team][+i.dataset.index]=i.value.trim()||`Slot ${i.dataset.team}${+i.dataset.index+1}`);
+ data.time=$('sl-match-time').value;data.zone=$('sl-match-zone').value;data.announcement=$('sl-match-announcement').value;
+ data.rules=$('sl-rules').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ data.prizes={one:$('sl-prize-1').value,two:$('sl-prize-2').value,three:$('sl-prize-3').value,mvp:$('sl-prize-mvp').value,savage:$('sl-prize-savage').value};
+ data.title=$('sl-site-title').value;data.edition=$('sl-site-edition').value;data.registration=$('sl-site-registration').value;data.description=$('sl-site-description').value;
+}
+function apply(){
+ document.title=data.title+' · Edisi Natal';
+ document.querySelector('.bname2').childNodes[0].textContent=data.title;
+ document.querySelector('.bname2 small').textContent=data.edition;
+ document.querySelector('.hero h2').innerHTML=esc(data.title.replace('TURNAMEN ','')).replace(' SL S3','<br><span class="gold">SL S3</span>');
+ const lead=document.querySelector('.hero .lead');if(lead)lead.textContent=data.description;
+ const reg=document.querySelector('.hero .tag:nth-child(3)');if(reg)reg.textContent=data.registration;
+ document.querySelectorAll('.badge').forEach(b=>{const slot=b.querySelector('.hex')?.textContent.trim();if(slot&&/^[AB][1-7]$/.test(slot)){const g=slot[0],n=+slot[1]-1;const name=b.querySelector('.bname');if(name)name.textContent=data.teams[g][n]||slot;}});
+ const sub=document.querySelector('[data-page="jadwal"] .sub');if(sub)sub.textContent=`Setiap malam ${data.time}, ${data.zone}. ${data.announcement}`;
+ const ruleList=document.querySelector('.rules');if(ruleList)ruleList.innerHTML=data.rules.map((r,i)=>`<li><span class="rn">${String(i+1).padStart(2,'0')}</span><span class="muted">${esc(r)}</span></li>`).join('');
+ const amts=document.querySelectorAll('[data-page="prizepool"] .amt');[data.prizes.one,data.prizes.two,data.prizes.three].forEach((v,i)=>{if(amts[i])amts[i].textContent=v});
+ const a2=document.querySelectorAll('[data-page="prizepool"] .amt2');[data.prizes.mvp,data.prizes.savage].forEach((v,i)=>{if(a2[i])a2[i].textContent=v});
+}
+function openAdmin(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$('sl-admin-root').style.display='block';window.scrollTo(0,0);fields();}
+function closeAdmin(){ $('sl-admin-root').style.display='none';const id=(location.hash||'#beranda').slice(1);location.hash=['beranda','jadwal','klasemen','playoff','peraturan','prizepool'].includes(id)?id:'beranda';}
+document.querySelectorAll('.sl-admin-tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sl-admin-tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.sl-admin-pane').forEach(x=>x.classList.toggle('active',x.id==='sl-pane-'+b.dataset.tab));}));
+$('sl-save-all').addEventListener('click',()=>{read();localStorage.setItem(KEY,JSON.stringify(data));apply();$('sl-admin-status').textContent='✓ Perubahan tersimpan di browser ini.';});
+$('sl-back-public').addEventListener('click',closeAdmin);
+$('sl-export').addEventListener('click',()=>{read();const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sl-s3-backup.json';a.click();URL.revokeObjectURL(a.href);});
+$('sl-import').addEventListener('change',async e=>{try{const imported=JSON.parse(await e.target.files[0].text());data={...defaults,...imported};fields();$('sl-admin-status').textContent='Backup dimuat. Klik Simpan Perubahan untuk menerapkan.';}catch(err){alert('File JSON tidak valid.');}});
+$('sl-reset').addEventListener('click',()=>{if(confirm('Reset semua data admin ke data awal?')){data=JSON.parse(JSON.stringify(defaults));localStorage.removeItem(KEY);fields();apply();$('sl-admin-status').textContent='Data lokal direset.';}});
+const oldShow=window.show;
+function route(){const id=(location.hash||'#beranda').slice(1);if(id==='admin'){openAdmin();return;}$('sl-admin-root').style.display='none';if(oldShow)oldShow();}
+window.addEventListener('hashchange',route);
+const saved=localStorage.getItem(KEY);if(saved){try{const x=JSON.parse(saved);data={...data,...x};data.teams=x.teams||data.teams;data.prizes=x.prizes||data.prizes;data.rules=x.rules||data.rules;}catch(e){}}
+apply();if(location.hash==='#admin')openAdmin();
+})();
+</script>
+
+</body></html>
