@@ -55,12 +55,28 @@ select{background:var(--card2);color:var(--snow);border:1px solid var(--line);bo
 .pl div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 14px;font-size:13px}
 .pl b{color:var(--gold)}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
+
+#adminOpen{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--gold);color:#14251a;border:0;border-radius:999px;padding:12px 18px;font:600 14px Poppins;box-shadow:0 8px 28px #0008;cursor:pointer}
+#adminOverlay{display:none;position:fixed;inset:0;z-index:30;background:#000b;padding:18px;overflow:auto}
+#adminBox{max-width:900px;margin:30px auto;background:#0b2116;border:1px solid var(--gold);border-radius:16px;padding:20px;box-shadow:0 20px 70px #000b}
+#adminBox h2{margin-top:8px}.adminTop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.adminGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.adminField{display:flex;flex-direction:column;gap:5px;color:var(--mut);font-size:12px}
+.adminField input,.adminField select{width:100%;margin:0;background:var(--card2);border:1px solid var(--line);border-radius:8px;color:var(--snow);padding:9px;font:inherit}
+.adminSection{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.adminActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.adminActions button,.adminClose{border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:var(--card2);color:var(--snow);font:600 13px Poppins;cursor:pointer}
+.adminActions .primary{background:var(--gold);color:#14251a;border-color:var(--gold)}
+.adminHint{color:var(--mut);font-size:12px}
+.adminRows{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.adminRows{grid-template-columns:1fr}#adminBox{padding:14px;margin:8px auto}}
 </style></head><body>
 <div id="snow"></div>
 <main>
 <header><div class="lights"></div><div class="badge">🎄 Natal 2026 · Season Special</div>
 <h1>MLBB Spesial Christmas Srilanka</h1><div class="sub">Turnamen Mobile Legends: Bang Bang · 8 Tim · Klasemen + Playoff Double Elimination</div></header>
 <nav><a href="#tim">Tim</a><a href="#klasemen">Klasemen</a><a href="#jadwal">Jadwal Liga</a><a href="#playoff">Jadwal Playoff</a><a href="#bagan">Bagan</a></nav>
+<button id="adminOpen" type="button">⚙ Admin Panel</button>
 
 <section id="tim"><h2>🎁 Daftar Tim</h2><p class="note">Ketik untuk mengganti nama tim. Seluruh jadwal, klasemen, dan bagan ikut berubah.</p><div class="teams" id="teams"></div></section>
 <section id="klasemen"><h2>⭐ Klasemen</h2><p class="note">Bo3 · Menang 2-0 = 3 poin · 2-1 = 2 poin · Kalah 1-2 = 1 poin · 0-2 = 0 poin. Tie-break: selisih game, lalu jumlah game menang.</p>
@@ -71,6 +87,36 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
 <section id="playoff"><h2>🏆 Jadwal Playoff</h2><p class="note">Peringkat 1-2 langsung ke Upper Bracket Final, peringkat 3-6 mulai dari Lower Bracket. Tanggal dan jam dapat disesuaikan panitia.</p><div class="pl" id="pl"></div></section>
 <section id="bagan"><h2>🎄 Bagan Playoff</h2><p class="note">Isi skor untuk memajukan pemenang secara otomatis. Babak playoff akan terisi nama tim setelah semua pertandingan liga selesai.</p><div class="wrap" style="padding:18px"><div class="br" id="br"></div></div></section>
 <footer>MLBB Christmas Cup 2026 · Selamat Natal & semoga menang! 🎅</footer>
+
+<div id="adminOverlay" role="dialog" aria-modal="true" aria-label="Admin Panel">
+  <div id="adminBox">
+    <div class="adminTop"><div><h2>⚙ Admin Panel</h2><div class="adminHint">Kelola data MLBB Christmas Cup 2026</div></div><button class="adminClose" id="adminClose">Tutup ✕</button></div>
+    <div id="adminLogin">
+      <div class="adminSection"><p>Masukkan PIN admin untuk mengelola turnamen.</p>
+        <div class="adminGrid"><label class="adminField">PIN Admin<input id="adminPin" type="password" placeholder="PIN admin"></label></div>
+        <div class="adminActions"><button class="primary" id="adminLoginBtn">Masuk</button></div>
+        <p class="adminHint">PIN awal: <b>admin123</b>. Ubah nilai ADMIN_PIN pada script sebelum website dipublikasikan.</p>
+        <p id="adminLoginError" style="color:#ff9aa2"></p>
+      </div>
+    </div>
+    <div id="adminContent" hidden>
+      <div class="adminSection"><h3>Nama Tim</h3><div id="adminTeams" class="adminGrid"></div></div>
+      <div class="adminSection"><h3>Hasil Liga (Bo3)</h3><p class="adminHint">Isi skor 0–2. Hasil valid otomatis memperbarui klasemen.</p><div id="adminLeague" class="adminRows"></div></div>
+      <div class="adminSection"><h3>Hasil Playoff</h3><p class="adminHint">Isi skor sesuai format Bo3 atau Bo5.</p><div id="adminPlayoff" class="adminRows"></div></div>
+      <div class="adminSection"><h3>Jadwal Matchday</h3><div id="adminDates" class="adminGrid"></div></div>
+      <div class="adminSection"><h3>Jadwal Playoff</h3><div id="adminPODates" class="adminGrid"></div></div>
+      <div class="adminActions">
+        <button class="primary" id="adminSave">Simpan Perubahan</button>
+        <button id="adminExport">Ekspor Backup JSON</button>
+        <button id="adminImport">Impor Backup JSON</button>
+        <button id="adminLogout">Keluar Admin</button>
+        <input id="adminFile" type="file" accept="application/json" hidden>
+      </div>
+      <p class="adminHint" id="adminStatus">Perubahan tersimpan di browser ini.</p>
+    </div>
+  </div>
+</div>
+
 </main>
 <script>
 var N=["Tim 1","Tim 2","Tim 3","Tim 4","Tim 5","Tim 6","Tim 7","Tim 8"],R={},P={};
@@ -111,4 +157,98 @@ render()});
 $("flt").addEventListener("change",render);
 var sn="";for(var i=0;i<26;i++)sn+='<span class="f" style="left:'+(Math.random()*100)+'%;font-size:'+(10+Math.random()*14)+'px;animation-duration:'+(8+Math.random()*10)+'s;animation-delay:-'+(Math.random()*14)+'s">❄</span>';$("snow").innerHTML=sn;
 init();render();
-</script></body></html>
+</script>
+<script>
+(function(){
+  const ADMIN_PIN = "admin123"; // Ganti PIN ini sebelum dipublikasikan.
+  const STORE_KEY = "mlbb_christmas_cup_2026_data";
+  const $id = id => document.getElementById(id);
+  const overlay = $id("adminOverlay");
+  let loggedIn = false;
+
+  function snapshot(){
+    return {N:N.slice(), R:JSON.parse(JSON.stringify(R)), P:JSON.parse(JSON.stringify(P)),
+      DATES:DATES.slice(), PO:JSON.parse(JSON.stringify(PO))};
+  }
+  function applyData(d){
+    if(!d || !Array.isArray(d.N) || d.N.length!==8) throw new Error("Format backup tidak valid.");
+    N=d.N.map((x,i)=>String(x||("Tim "+(i+1))).slice(0,22));
+    R=d.R||{}; P=d.P||{};
+    if(Array.isArray(d.DATES) && d.DATES.length===7) DATES=d.DATES;
+    if(d.PO && typeof d.PO==="object") Object.keys(PO).forEach(k=>{
+      if(d.PO[k]) { PO[k].d=String(d.PO[k].d||PO[k].d); PO[k].t=String(d.PO[k].t||PO[k].t); }
+    });
+    init(); render(); buildAdmin();
+  }
+  function save(){
+    localStorage.setItem(STORE_KEY, JSON.stringify(snapshot()));
+    $id("adminStatus").textContent="✓ Tersimpan di browser ini.";
+  }
+  function load(){
+    try { const raw=localStorage.getItem(STORE_KEY); if(raw) applyData(JSON.parse(raw)); }
+    catch(e){ console.warn("Data tersimpan tidak dapat dibaca:",e); }
+  }
+  function field(label,id,value,type="text"){
+    return `<label class="adminField">${label}<input type="${type}" id="${id}" value="${String(value??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;")}"></label>`;
+  }
+  function buildAdmin(){
+    $id("adminTeams").innerHTML=N.map((n,i)=>field("Tim "+(i+1),"at_"+i,n)).join("");
+    $id("adminLeague").innerHTML=M.map(m=>{
+      const v=R[m.id]||["",""];
+      return `<label class="adminField">MD${m.r+1} · ${N[m.h]} vs ${N[m.a]}<div style="display:flex;gap:6px"><input aria-label="Skor ${N[m.h]}" id="ar_${m.id}_0" type="number" min="0" max="2" placeholder="0" value="${v[0]}"><input aria-label="Skor ${N[m.a]}" id="ar_${m.id}_1" type="number" min="0" max="2" placeholder="0" value="${v[1]}"></div></label>`;
+    }).join("");
+    $id("adminPlayoff").innerHTML=Object.keys(PO).map(k=>{
+      const v=P[k]||["",""];
+      return `<label class="adminField">${k} · ${PO[k].n} (Bo${PO[k].bo})<div style="display:flex;gap:6px"><input type="number" min="0" max="${PO[k].bo===3?2:3}" id="ap_${k}_0" placeholder="0" value="${v[0]}"><input type="number" min="0" max="${PO[k].bo===3?2:3}" id="ap_${k}_1" placeholder="0" value="${v[1]}"></div></label>`;
+    }).join("");
+    $id("adminDates").innerHTML=DATES.map((d,i)=>field("Matchday "+(i+1),"ad_"+i,d)).join("");
+    $id("adminPODates").innerHTML=Object.keys(PO).map(k=>`<div class="adminGrid" style="grid-template-columns:1fr 1fr"><label class="adminField">${k} · Tanggal<input id="pod_${k}" value="${PO[k].d}"></label><label class="adminField">${k} · Jam<input id="pot_${k}" value="${PO[k].t}"></label></div>`).join("");
+  }
+  function open(){overlay.style.display="block";document.body.style.overflow="hidden";$id("adminPin").focus();}
+  function close(){overlay.style.display="none";document.body.style.overflow="";}
+  $id("adminOpen").addEventListener("click",open);
+  $id("adminClose").addEventListener("click",close);
+  overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
+  $id("adminLoginBtn").addEventListener("click",()=>{
+    if($id("adminPin").value===ADMIN_PIN){
+      loggedIn=true;$id("adminLogin").hidden=true;$id("adminContent").hidden=false;
+      $id("adminLoginError").textContent="";buildAdmin();
+    } else $id("adminLoginError").textContent="PIN salah. Coba lagi.";
+  });
+  $id("adminPin").addEventListener("keydown",e=>{if(e.key==="Enter")$id("adminLoginBtn").click();});
+  $id("adminSave").addEventListener("click",()=>{
+    if(!loggedIn)return;
+    N=N.map((n,i)=>$id("at_"+i).value.trim().slice(0,22)||("Tim "+(i+1)));
+    M.forEach(m=>{R[m.id]=[0,1].map(j=>$id("ar_"+m.id+"_"+j).value);});
+    Object.keys(PO).forEach(k=>{P[k]=[0,1].map(j=>$id("ap_"+k+"_"+j).value);
+      PO[k].d=$id("pod_"+k).value;PO[k].t=$id("pot_"+k).value;});
+    DATES=DATES.map((d,i)=>$id("ad_"+i).value);
+    init();render();buildAdmin();save();
+  });
+  $id("adminExport").addEventListener("click",()=>{
+    const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download="mlbb-christmas-cup-backup.json";a.click();URL.revokeObjectURL(url);
+  });
+  $id("adminImport").addEventListener("click",()=>$id("adminFile").click());
+  $id("adminFile").addEventListener("change",async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{applyData(JSON.parse(await f.text()));save();$id("adminStatus").textContent="✓ Backup berhasil diimpor dan disimpan.";}
+    catch(err){$id("adminStatus").textContent="Gagal impor: "+err.message;}
+    e.target.value="";
+  });
+  $id("adminLogout").addEventListener("click",()=>{
+    loggedIn=false;$id("adminContent").hidden=true;$id("adminLogin").hidden=false;
+    $id("adminPin").value="";close();
+  });
+  // Simpan juga edit yang dilakukan dari tampilan publik yang sudah tersedia.
+  document.addEventListener("change",e=>{
+    if(e.target.dataset && (e.target.dataset.n!==undefined || e.target.dataset.m || e.target.dataset.p)){
+      try{save();}catch(_){}
+    }
+  });
+  load();
+})();
+</script>
+
+</body></html>
