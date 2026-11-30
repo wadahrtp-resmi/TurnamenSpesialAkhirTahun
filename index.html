@@ -55,8 +55,6 @@ select{background:var(--card2);color:var(--snow);border:1px solid var(--line);bo
 .pl div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 14px;font-size:13px}
 .pl b{color:var(--gold)}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
-
-#adminOpen{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--gold);color:#14251a;border:0;border-radius:999px;padding:12px 18px;font:600 14px Poppins;box-shadow:0 8px 28px #0008;cursor:pointer}
 #adminOverlay{display:none;position:fixed;inset:0;z-index:30;background:#000b;padding:18px;overflow:auto}
 #adminBox{max-width:900px;margin:30px auto;background:#0b2116;border:1px solid var(--gold);border-radius:16px;padding:20px;box-shadow:0 20px 70px #000b}
 #adminBox h2{margin-top:8px}.adminTop{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -76,7 +74,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
 <header><div class="lights"></div><div class="badge">🎄 Natal 2026 · Season Special</div>
 <h1>MLBB Spesial Christmas Srilanka</h1><div class="sub">Turnamen Mobile Legends: Bang Bang · 8 Tim · Klasemen + Playoff Double Elimination</div></header>
 <nav><a href="#tim">Tim</a><a href="#klasemen">Klasemen</a><a href="#jadwal">Jadwal Liga</a><a href="#playoff">Jadwal Playoff</a><a href="#bagan">Bagan</a></nav>
-<button id="adminOpen" type="button">⚙ Admin Panel</button>
+
 
 <section id="tim"><h2>🎁 Daftar Tim</h2><p class="note">Ketik untuk mengganti nama tim. Seluruh jadwal, klasemen, dan bagan ikut berubah.</p><div class="teams" id="teams"></div></section>
 <section id="klasemen"><h2>⭐ Klasemen</h2><p class="note">Bo3 · Menang 2-0 = 3 poin · 2-1 = 2 poin · Kalah 1-2 = 1 poin · 0-2 = 0 poin. Tie-break: selisih game, lalu jumlah game menang.</p>
@@ -206,7 +204,6 @@ init();render();
   }
   function open(){overlay.style.display="block";document.body.style.overflow="hidden";$id("adminPin").focus();}
   function close(){overlay.style.display="none";document.body.style.overflow="";}
-  $id("adminOpen").addEventListener("click",open);
   $id("adminClose").addEventListener("click",close);
   overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
   $id("adminLoginBtn").addEventListener("click",()=>{
@@ -248,6 +245,13 @@ init();render();
     }
   });
   load();
+
+  // Admin hanya dapat dibuka melalui URL /admin.
+  // Hosting harus mengarahkan URL /admin ke file index.html.
+  const adminPath = window.location.pathname.replace(/\\/+$/, "");
+  if (adminPath.endsWith("/admin")) {
+    open();
+  }
 })();
 </script>
 
